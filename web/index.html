@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DogMood" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>DogMood Web</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🐶 DogMood Web</h1>
+        <p>用摄像头观察狗狗，并给出情绪估计（演示版）。</p>
+      </header>
+
+      <section class="camera-card">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" width="320" height="240" hidden></canvas>
+        <div class="actions">
+          <button id="startBtn">开始识别</button>
+          <button id="stopBtn" disabled>停止</button>
+        </div>
+        <p id="cameraHint" class="hint">请点击「开始识别」并允许摄像头权限。</p>
+      </section>
+
+      <section class="result-card">
+        <h2>当前情绪</h2>
+        <div id="currentEmotion" class="emotion">等待识别结果...</div>
+        <div id="confidence" class="confidence">置信度：--</div>
+      </section>
+
+      <section class="trend-card">
+        <h2>最近趋势</h2>
+        <ul id="trendList"></ul>
+      </section>
+
+      <section class="install-card">
+        <h2>iPhone 使用方式（类似 App）</h2>
+        <ol>
+          <li>用 Safari 打开此页面。</li>
+          <li>点分享按钮，选择「添加到主屏幕」。</li>
+          <li>从主屏幕图标启动，即可全屏使用。</li>
+        </ol>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
